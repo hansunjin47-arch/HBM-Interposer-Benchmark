@@ -1,4 +1,4 @@
-group,micro_id,micro_x,micro_y
+group,base_id,base_x,base_y
 G1,0001,900,7680
 G1,0002,840,7740
 G1,0003,960,7740
