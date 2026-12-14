@@ -6,7 +6,7 @@ Five synthetic instances for multi-layer interposer placement and routing, used 
 
 The original Case 1 is confidential industrial data. These instances have the same scale and group configuration (902 signals in 5 groups) and differ only in the positions of the signal blocks. Each instance also contains 15,129 fixed ground vias between L2 and L3.
 
-The solutions reported in Table VII of the paper will be added to `solutions/`.
+The solutions reported in Table VII of the paper are in `solutions/`.
 
 ## Problem
 
@@ -79,7 +79,9 @@ instances/instance_case1_{1..5}/
     pkg_bump_candidate.csv        PKG bump candidates on L4
     ground_via.csv                ground vias between L2 and L3
     layout.png                    plot of the three files
-solutions/                        (to be added)
+solutions/instance_case1_{1..5}/
+    placement.csv                 PKG bump assignment and via locations of each signal
+    routing.csv                   routing path of each signal on L1 to L4
 ```
 
 Coordinates are centers in µm. The layout spans −6,250 to 6,250 µm in x and y, with the origin at its center.
@@ -101,6 +103,24 @@ Coordinates are centers in µm. The layout spans −6,250 to 6,250 µm in x and 
 
 The five instances share the same PKG bump candidates and ground vias. Only the base bump positions differ.
 
+### Solutions
+
+Solutions use the same coordinates and signal names as the instances.
+
+| File | Columns |
+|---|---|
+| `placement.csv` | `signal`, `group`, `base_x`, `base_y`, `via1_x`, `via1_y`, `via2_x`, `via2_y`, `via3_x`, `via3_y`, `pkg_x`, `pkg_y` |
+| `routing.csv` | `signal`, `group`, `layer`, `point`, `x`, `y` |
+
+`routing.csv` lists the grid points of each path in order (`point` = 0, 1, …) per layer:
+
+| Layer | From | To |
+|---|---|---|
+| L1 | base bump | via1 |
+| L2 | via1 | via2 |
+| L3 | via2 | via3 |
+| L4 | via3 | PKG bump |
+
 ## Results in the paper (Table VII)
 
 | Instance | Completion | Total WL (µm) | Total bends |
@@ -111,4 +131,4 @@ The five instances share the same PKG bump candidates and ground vias. Only the 
 | 4 | 902 / 902 | 631,721 | 5,680 |
 | 5 | 902 / 902 | 612,931 | 7,083 |
 
-All groups satisfy the length matching limit, and no spacing violation with respect to the ground vias occurs.
+All groups satisfy the length matching limit, and no spacing violation with respect to the ground vias occurs. The wirelength of each signal is measured from the edge of its base bump to the edge of its PKG bump, so it is 37.5 µm (base bump radius 12.5 + PKG bump radius 25) shorter than the length of the path in `routing.csv`.
