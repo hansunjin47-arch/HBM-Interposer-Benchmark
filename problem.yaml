@@ -1,0 +1,51 @@
+# Case 1-scale synthetic benchmarks with ground vias. All lengths are in um.
+# Shared by instances/instance_case1_{1..5}.
+
+layout:
+  layers: [L1, L2, L3, L4]   # L1 = base bump side, L4 = PKG bump side
+  x_range: [-6250, 6250]
+  y_range: [-6250, 6250]
+  grid: 5                    # octagonal routing grid (8 directions)
+
+vias:                        # via1: L1-L2, via2: L2-L3, via3: L3-L4
+  via1: [L1, L2]
+  via2: [L2, L3]
+  via3: [L3, L4]
+
+dimensions:
+  base_bump: 25              # diameter
+  via: 20                    # diameter
+  pkg_bump: 50               # diameter
+  line: 5                    # width
+
+clearance:
+  min: 5                     # element-to-element
+  line_to_line: 15
+
+spacing:                     # center-to-center minimum distances
+  via_to_via: 25
+  via_to_base: 27.5
+  via_to_pkg: 40
+  via_to_line: 17.5
+  base_to_line: 20
+  pkg_to_line: 32.5
+  line_to_line: 20
+
+ground_via:                  # fixed obstacles spanning L2 and L3
+  layers: [L2, L3]
+  diameter: 20
+  pitch: 100
+  count: 15129
+  min_dist_to_signal_via: 25     # via_to_via
+  min_dist_to_line: 17.5         # via_to_line, on L2 and L3
+
+groups:                      # sigma: allowable skew ratio, TW_i <= sigma * TW_i' within a group
+  group1: {signals: 172, sigma: 1.05}
+  group2: {signals: 682, sigma: 1.05}
+  group3: {signals: 5,   sigma: 1.05}
+  group4: {signals: 41,  sigma: 1.10}
+  group5: {signals: 2,   sigma: 1.10}
+
+max_layer_length_per_signal:  # L1 and L3 are power/ground reference planes
+  L1: 300
+  L3: 300
