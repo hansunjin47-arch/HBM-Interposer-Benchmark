@@ -130,5 +130,3 @@ Solutions use the same coordinates and signal names as the instances.
 | 3 | 902 / 902 | 711,470 | 6,202 |
 | 4 | 902 / 902 | 631,721 | 5,680 |
 | 5 | 902 / 902 | 612,931 | 7,083 |
-
-All groups satisfy the length matching limit, and no spacing violation with respect to the ground vias occurs. The wirelength of each signal is measured from the edge of its base bump to the edge of its PKG bump, so it is 37.5 µm (base bump radius 12.5 + PKG bump radius 25) shorter than the length of the path in `routing.csv`.
